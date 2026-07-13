@@ -1,0 +1,62 @@
+# Application settings for the single-stock dashboard.
+# All windows are in trading days unless stated otherwise.
+
+data:
+  # yfinance period string used for price history retrieval.
+  history_period: "10y"
+  # Minimum observations required before the 252d Yang-Zhang window is shown.
+  min_history_days: 300
+
+volatility:
+  yang_zhang_windows: [21, 63, 252]
+  realized_vol_window: 30
+  annualization_days: 252
+
+returns:
+  horizons: [1, 3, 5, 20]
+  # Minimum observations required before a Student-t overlay is fitted.
+  min_obs_for_t_fit: 100
+
+regression:
+  # Lookback for the single-factor market model (trading days).
+  lookback: 252
+  # Minimum aligned daily observations required to run the regression.
+  min_observations: 126
+
+events:
+  # Rolling window for the return z-score benchmark (shifted by one day).
+  zscore_window: 252
+  # Minimum observations inside the rolling window before a z-score is valid.
+  zscore_min_periods: 126
+  # Flag threshold: events with |z| >= threshold qualify (either direction).
+  zscore_threshold: 3.0
+  # Number of most recent qualifying events to display.
+  max_events: 3
+
+vol_events:
+  # Change measured as yz21(t) - yz21(t - change_window), in trading days.
+  change_window: 3
+  # Number of largest distinct spikes to report.
+  n_events: 3
+  # Minimum trading days between reported spikes (deduplicates one episode).
+  min_separation: 5
+
+display:
+  # Time-series charts (Yang-Zhang, RV spread) show only this many years;
+  # calculations still use the full retrieved history.
+  chart_years: 5
+
+comparables:
+  # Limits on the per-comp option-chain pull for IV term structures.
+  max_expiries: 8
+  max_days: 400
+
+financials:
+  # Number of statement periods to display.
+  periods: 4
+
+cache:
+  # Cache freshness in seconds for Streamlit cache_data.
+  price_ttl: 86400        # daily
+  metadata_ttl: 86400     # daily
+  statements_ttl: 86400   # daily

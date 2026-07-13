@@ -1,0 +1,53 @@
+# Benchmark mapping configuration.
+# Hierarchy (first match wins):
+#   1. ticker_overrides
+#   2. exchange_map (yfinance `exchange` code)
+#   3. country_map (yfinance `country` field)
+#   4. default
+# The dashboard sidebar always allows a manual override on top of this.
+
+ticker_overrides:
+  "0005.HK": "^HSI"
+  "7203.T": "^N225"
+
+exchange_map:
+  NMS: "^IXIC"   # NASDAQ Global Select
+  NGM: "^IXIC"   # NASDAQ Global Market
+  NCM: "^IXIC"   # NASDAQ Capital Market
+  NYQ: "^GSPC"   # NYSE
+  ASE: "^GSPC"   # NYSE American
+  PCX: "^GSPC"   # NYSE Arca
+  LSE: "^FTSE"   # London (FTSE 100; ^FTAS coverage on Yahoo is unreliable)
+  HKG: "^HSI"    # Hong Kong
+  JPX: "^N225"   # Tokyo (TOPIX ^TOPX is not reliably available on Yahoo)
+  TOR: "^GSPTSE" # Toronto
+  TSE: "^GSPTSE" # Toronto (alternate code)
+  ASX: "^AXJO"   # Australia
+  GER: "^GDAXI"  # XETRA
+  FRA: "^GDAXI"  # Frankfurt
+  PAR: "^FCHI"   # Paris
+  AMS: "^AEX"    # Amsterdam
+  EBS: "^SSMI"   # SIX Swiss
+  MIL: "FTSEMIB.MI"  # Milan
+  KSC: "^KS11"   # Korea
+  TAI: "^TWII"   # Taiwan
+  NSI: "^NSEI"   # NSE India
+  BSE: "^BSESN"  # Bombay
+
+country_map:
+  "United States": "^GSPC"
+  "United Kingdom": "^FTSE"
+  "Hong Kong": "^HSI"
+  "Japan": "^N225"
+  "Canada": "^GSPTSE"
+  "Australia": "^AXJO"
+  "Germany": "^GDAXI"
+  "France": "^FCHI"
+  "China": "^HSI"
+  "South Korea": "^KS11"
+  "Taiwan": "^TWII"
+  "India": "^NSEI"
+  "Switzerland": "^SSMI"
+  "Netherlands": "^AEX"
+
+default: "^GSPC"
